@@ -1,0 +1,36 @@
+site_name: PBK Ingestion
+site_description: "PubliBike data ingestion on Google Cloud: Cloud Run Job, Pub/Sub, Cloud Function, BigQuery"
+site_url: https://redcart.github.io/pbk-pages/
+repo_url: https://github.com/Redcart/pbk-pages
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Ingestion: index.md
+
+exclude_docs: |
+  /architecture.md
+  /best-practices.md
+  /cost.md
+  /dashboards.md
+  /data-modelling.md
+  /decisions.md
+  /forecasting.md
+  /lineage.md
+  /reliability.md
+  /dbt-docs/

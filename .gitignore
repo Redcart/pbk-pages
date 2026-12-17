@@ -1,0 +1,6 @@
+# Local Claude context (shared docs live in ../pbk-project)
+CLAUDE.md
+.claude/
+.DS_Store
+site/
+.venv/

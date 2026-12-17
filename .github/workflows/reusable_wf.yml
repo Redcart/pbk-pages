@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  workflow_call:
+    inputs:
+      uv_version:
+        required: true
+        type: string
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+    steps:
+    - uses: actions/checkout@v7
+    - uses: astral-sh/setup-uv@v10.3.0
+      with:
+        version: ${{ inputs.uv_version }}
+    - run: make install
+    - run: make pre-commit
+
+  tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+    steps:
+    - uses: actions/checkout@v7
+    - uses: astral-sh/setup-uv@v10.3.0
+      with:
+        version: ${{ inputs.uv_version }}
+    - run: make install
+    - run: make tests
+
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+    steps:
+    - uses: actions/checkout@v7
+    - uses: astral-sh/setup-uv@v10.3.0
+      with:
+        version: ${{ inputs.uv_version }}
+    - run: make install
+    - run: make build

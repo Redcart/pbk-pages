@@ -1,0 +1,4 @@
+# Dev project used by `make dbt-docs` (dbt docs generate runs against it)
+export GCP_PROJECT_ID=
+# Optional: scrubbed from the published dbt docs as well
+export GCP_PROJECT_NUMBER=
