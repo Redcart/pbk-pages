@@ -1,6 +1,6 @@
 # Ingestion (pbk-ingest)
 
-This page covers the ingestion layer, whose code lives in [pbk-ingest](https://github.com/Redcart/pbk-ingest). It runs in two steps:
+This page covers the ingestion layer, whose code lives in [pbk-ingest](https://github.com/Redcart/pbk-ingest/tree/dev). It runs in two steps:
 
 - **Extract:** a **Cloud Run Job** collects the station list and every station page, parses them and merges them into one snapshot. It writes the raw responses and the snapshot to **Google Cloud Storage (GCS)**, then publishes a **Pub/Sub** message.
 - **Load:** a **Cloud Run Function** validates the snapshot and appends it to **BigQuery** (bronze layer).
