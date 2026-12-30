@@ -31,7 +31,7 @@ graph LR
 ## 📌 At a glance
 
 !!! abstract "Where this fits"
-    - **Medallion architecture: this repository owns the bronze layer.** It lands the raw API responses (landing) and the parsed, validated snapshot (bronze) and stops there. Silver and gold are built downstream by dbt.
+    - **Medallion architecture: this repository owns the bronze layer.** It lands the raw API responses (landing) and the parsed, validated snapshot (bronze) and stops there. Silver and gold are [built downstream by dbt](data-modelling.md).
     - **Event-driven.** Extract and load never call each other: a Pub/Sub message carrying the `gs://` URI of the snapshot connects them.
     - **Asynchronous collection with classified retries.** About **1,700 station calls** run concurrently (`httpx` + `asyncio`), and only transient errors are retried.
     - **Idempotent loading.** Pub/Sub delivers at least once, so the BigQuery job id is derived from the snapshot and a redelivered message can neither duplicate nor lose a row.

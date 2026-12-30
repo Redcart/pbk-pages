@@ -1,5 +1,5 @@
-site_name: PBK Ingestion
-site_description: "PubliBike data ingestion on Google Cloud: Cloud Run Job, Pub/Sub, Cloud Function, BigQuery"
+site_name: PBK Platform
+site_description: "PubliBike data platform on Google Cloud: ingestion, dbt transformation, BigQuery"
 site_url: https://redcart.github.io/pbk-pages/
 repo_url: https://github.com/Redcart/pbk-pages
 
@@ -22,13 +22,13 @@ markdown_extensions:
 
 nav:
   - Ingestion: index.md
+  - Transformation: data-modelling.md
 
 exclude_docs: |
   /architecture.md
   /best-practices.md
   /cost.md
   /dashboards.md
-  /data-modelling.md
   /decisions.md
   /forecasting.md
   /lineage.md
